@@ -16,17 +16,17 @@ public class NotesBuilder : MonoBehaviour
 
     [Header("Position Above Podium")]
     public Vector3 notesWorldPosition = new Vector3(0f, 1.8f, 7.5f);
-    public Vector3 notesRotation      = new Vector3(0f, 180f, 0f);
+    public Vector3 notesRotation = new Vector3(0f, 180f, 0f);
 
     [Header("Appearance")]
-    public float panelWidth  = 1.2f;
+    public float panelWidth = 1.2f;
     public float panelHeight = 0.7f;
-    public int   fontSize    = 18;
+    public int fontSize = 18;
 
     // Built at runtime
     private GameObject _canvasGO;
-    private TMP_Text   _tmp;
-    private bool       _built = false;
+    private TMP_Text _tmp;
+    private bool _built = false;
 
     private string _notesText =
         "So I want to start with something that might sound a little counterintuitive.\n\n" +
@@ -57,8 +57,8 @@ public class NotesBuilder : MonoBehaviour
         // ── 1. Canvas ──────────────────────────────────────────
         _canvasGO = new GameObject("NotesCanvas_Built");
         Canvas canvas = _canvasGO.AddComponent<Canvas>();
-        canvas.renderMode    = RenderMode.WorldSpace;
-        canvas.worldCamera   = playerCamera;
+        canvas.renderMode = RenderMode.WorldSpace;
+        canvas.worldCamera = playerCamera;
 
         _canvasGO.AddComponent<GraphicRaycaster>();
 
@@ -70,7 +70,7 @@ public class NotesBuilder : MonoBehaviour
         // Canvas size in pixels (scaled down by 0.001 = metres)
         RectTransform canvasRT = _canvasGO.GetComponent<RectTransform>();
         canvasRT.sizeDelta = new Vector2(
-            panelWidth  / 0.001f,   // 1200 pixels = 1.2m at scale 0.001
+            panelWidth / 0.001f,   // 1200 pixels = 1.2m at scale 0.001
             panelHeight / 0.001f    // 700 pixels  = 0.7m
         );
 
@@ -82,28 +82,28 @@ public class NotesBuilder : MonoBehaviour
         bg.color = new Color(0.05f, 0.05f, 0.05f, 0.92f); // dark background
 
         RectTransform panelRT = panelGO.GetComponent<RectTransform>();
-        panelRT.anchorMin  = Vector2.zero;
-        panelRT.anchorMax  = Vector2.one;
-        panelRT.offsetMin  = Vector2.zero;
-        panelRT.offsetMax  = Vector2.zero;
+        panelRT.anchorMin = Vector2.zero;
+        panelRT.anchorMax = Vector2.one;
+        panelRT.offsetMin = Vector2.zero;
+        panelRT.offsetMax = Vector2.zero;
 
         // ── 3. TMP Text ────────────────────────────────────────
         GameObject textGO = new GameObject("NotesText");
         textGO.transform.SetParent(panelGO.transform, false);
 
         _tmp = textGO.AddComponent<TextMeshProUGUI>();
-        _tmp.text      = _notesText;
-        _tmp.fontSize  = fontSize;
-        _tmp.color     = Color.white;
+        _tmp.text = _notesText;
+        _tmp.fontSize = fontSize;
+        _tmp.color = Color.white;
         _tmp.alignment = TextAlignmentOptions.TopLeft;
         _tmp.enableWordWrapping = true;
         _tmp.overflowMode = TextOverflowModes.Overflow;
 
         RectTransform textRT = textGO.GetComponent<RectTransform>();
-        textRT.anchorMin  = Vector2.zero;
-        textRT.anchorMax  = Vector2.one;
-        textRT.offsetMin  = new Vector2(40f, 40f);   // padding
-        textRT.offsetMax  = new Vector2(-40f, -40f);
+        textRT.anchorMin = Vector2.zero;
+        textRT.anchorMax = Vector2.one;
+        textRT.offsetMin = new Vector2(40f, 40f);   // padding
+        textRT.offsetMax = new Vector2(-40f, -40f);
 
         _built = true;
         Debug.Log("[NotesBuilder] UI built successfully at " + notesWorldPosition);
@@ -126,6 +126,7 @@ public class NotesBuilder : MonoBehaviour
     }
 
     // TEMP DEBUG — remove before build
+    /*
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Space))
@@ -134,4 +135,5 @@ public class NotesBuilder : MonoBehaviour
             ShowNotes();
         }
     }
+    */
 }

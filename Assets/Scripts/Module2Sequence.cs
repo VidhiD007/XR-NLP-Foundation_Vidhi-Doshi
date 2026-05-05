@@ -48,16 +48,16 @@ public class Module2Sequence : MonoBehaviour
     // ─── UI ────────────────────────────────────────────────────────────────
     [Header("─── UI ───")]
     public GameObject notificationUI;
-    public TMP_Text   notificationText;
+    public TMP_Text notificationText;
     public GameObject donePromptUI;
-    public TMP_Text   donePromptText;
+    public TMP_Text donePromptText;
     public GameObject completionUI;
-    public TMP_Text   completionText;
+    public TMP_Text completionText;
 
     // ─── SLIDE SCREEN ──────────────────────────────────────────────────────
     [Header("─── SLIDE SCREEN ───")]
     public GameObject slideScreen;
-    public TMP_Text   slideTitleText;
+    public TMP_Text slideTitleText;
 
     // ─── TIMING ────────────────────────────────────────────────────────────
     [Header("─── TIMING ───")]
@@ -68,11 +68,11 @@ public class Module2Sequence : MonoBehaviour
     public string nextSceneName = "Module 3";
 
     // ─── INTERNAL STATE ────────────────────────────────────────────────────
-    private bool _podiumReached  = false;
-    private bool _anchorFired    = false;
-    private bool _notesVisible   = false;
+    private bool _podiumReached = false;
+    private bool _anchorFired = false;
+    private bool _notesVisible = false;
     private bool _waitingForDone = false;
-    private bool _phase4Done     = false;
+    private bool _phase4Done = false;
 
     private float _triggerCooldown = 0f;
     private const float TRIGGER_COOLDOWN = 0.6f;
@@ -89,28 +89,28 @@ public class Module2Sequence : MonoBehaviour
 
         // Hide all UI on load
         SetActive(notificationUI, false);
-        SetActive(donePromptUI,   false);
-        SetActive(completionUI,   false);
+        SetActive(donePromptUI, false);
+        SetActive(completionUI, false);
 
         // Lighting initial state
         if (audienceLight)
         {
-            audienceLight.color     = new Color(0.38f, 0.47f, 0.75f);
+            audienceLight.color = new Color(0.38f, 0.47f, 0.75f);
             audienceLight.intensity = 0.7f;
         }
         if (presenterSpotlight)
         {
-            presenterSpotlight.color     = new Color(1f, 0.88f, 0.65f);
+            presenterSpotlight.color = new Color(1f, 0.88f, 0.65f);
             presenterSpotlight.intensity = 0.2f;
         }
 
         // Audio initial volumes
-        if (heartbeatSource)   { heartbeatSource.volume   = 0f; heartbeatSource.loop = true; }
+        if (heartbeatSource) { heartbeatSource.volume = 0f; heartbeatSource.loop = true; }
         if (calmAmbientSource) { calmAmbientSource.volume = 0f; calmAmbientSource.loop = true; }
 
         // Pre-fill UI text
         SetText(notificationText, "⏱  Your presentation begins in 2 minutes.");
-        SetText(donePromptText,   "Press trigger when finished  ▶");
+        SetText(donePromptText, "Press trigger when finished  ▶");
         SetText(completionText,
             "Module 2 Complete\n\n" +
             "You have internalized the anchor.\n" +
@@ -142,6 +142,7 @@ public class Module2Sequence : MonoBehaviour
         }
 
         // TEMP DEBUG — remove before build
+        /*      
         if (Input.GetKeyDown(KeyCode.Space))
         {
             Debug.Log("[DEBUG] Space pressed — forcing notes visible");
@@ -150,6 +151,7 @@ public class Module2Sequence : MonoBehaviour
             else
                 Debug.LogError("[DEBUG] NotesBuilder is null — add NotesBuilder.cs to this GameObject");
         }
+        */
     }
 
     // ─────────────────────────────────────────────────────────────────────
@@ -161,8 +163,8 @@ public class Module2Sequence : MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
 
-        SetActive(slideScreen,    true);
-        SetText(slideTitleText,   "Introduction to Design Thinking");
+        SetActive(slideScreen, true);
+        SetText(slideTitleText, "Introduction to Design Thinking");
         SetActive(notificationUI, true);
 
         yield return StartCoroutine(PlayClip(clip_PresentationBegins));
@@ -292,7 +294,7 @@ public class Module2Sequence : MonoBehaviour
         yield return StartCoroutine(PlayClip(clip_NotesInFront));
 
         SetActive(donePromptUI, true);
-        _waitingForDone  = true;
+        _waitingForDone = true;
         _triggerCooldown = 1.5f;
 
         float elapsed = 0f;
@@ -378,8 +380,8 @@ public class Module2Sequence : MonoBehaviour
         if (l == null) yield break;
         for (float t = 0; t < dur; t += Time.deltaTime)
         {
-            float p     = t / dur;
-            l.color     = Color.Lerp(fromCol, toCol, p);
+            float p = t / dur;
+            l.color = Color.Lerp(fromCol, toCol, p);
             l.intensity = Mathf.Lerp(fromInt, toInt, p);
             yield return null;
         }
@@ -398,5 +400,5 @@ public class Module2Sequence : MonoBehaviour
     }
 
     void SetActive(GameObject go, bool state) { if (go != null) go.SetActive(state); }
-    void SetText(TMP_Text t, string s)        { if (t  != null) t.text = s; }
+    void SetText(TMP_Text t, string s) { if (t != null) t.text = s; }
 }

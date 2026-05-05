@@ -59,7 +59,7 @@ public class DomeTriggerHandler : MonoBehaviour
         }
         else
         {
-            Debug.LogError("Audio null — Source: " + (crowdAudioSource == null) + " Clip: " + (crowdMurmur == null));
+            //Debug.LogError("Audio null — Source: " + (crowdAudioSource == null) + " Clip: " + (crowdMurmur == null));
         }
 
         if (guideAudioManager != null)
